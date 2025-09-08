@@ -15,7 +15,7 @@ class Note {
 }
 
 
-function uniqueColor(newColor, colors) {
+function isNewColor(newColor, colors) {
   return !colors.includes(newColor);
 }
 
@@ -86,7 +86,7 @@ function createNote(e) {
   if (e.keyCode === 13 && heading.value !== '') {
     let noteHeading = heading.value;
 
-    if (uniqueColor(colorKey, Object.keys(notes))) {
+    if (isNewColor(colorKey, Object.keys(notes))) {
       let newNote = new Note(noteHeading);
       notes[colorKey] = newNote;
 
